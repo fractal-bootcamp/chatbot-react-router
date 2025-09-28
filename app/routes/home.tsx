@@ -1,7 +1,7 @@
-import SignIn from "~/ui/signin";
+import SignIn from "~/components/signin";
 import type { Route } from "./+types/home";
 import { authClient } from "~/lib/auth-client"
-import SignUp from "~/ui/signup";
+import SignUp from "~/components/signup";
 
 export function meta({ }: Route.MetaArgs) {
   return [
