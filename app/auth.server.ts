@@ -14,11 +14,15 @@ export const auth = betterAuth({
     }),
 })
 
+export async function getUser(request: Request): Promise<string | undefined> {
+    return (await auth.api.getSession({ headers: request.headers }))?.user.id
+}
+
 export async function requireUser(request: Request): Promise<string> {
-    const session = await auth.api.getSession({ headers: request.headers })
-    if (!session) {
+    const user = await getUser(request)
+    if (!user) {
         throw redirect("/")
     } else {
-        return session.user.id
+        return user
     }
 }

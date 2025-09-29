@@ -1,13 +1,14 @@
 import { Form, NavLink, Outlet, type LoaderFunctionArgs } from "react-router";
-import { requireUser } from "~/auth.server";
+import { getUser } from "~/auth.server";
 import type { Route } from "./+types/chat-sidebar";
 import { listChats } from "~/db/db";
 import { Button } from "~/components/ui/button";
 
 export async function loader({ request }: LoaderFunctionArgs): Promise<{ chats: string[] }> {
-    const userId = await requireUser(request)
+    const userId = await getUser(request)
+    const ids = userId ? (await listChats(userId)) : []
     return {
-        chats: (await listChats(userId))
+        chats: ids
     }
 }
 
