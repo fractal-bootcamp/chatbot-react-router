@@ -1,6 +1,6 @@
 import { redirect, type ActionFunctionArgs } from "react-router"
 import { requireUser } from "~/auth.server"
-import { saveChat } from "~/db/db"
+import { saveChat } from "~/db/db.server"
 
 // POST /chat will create a new chat
 export async function action({ request }: ActionFunctionArgs) {

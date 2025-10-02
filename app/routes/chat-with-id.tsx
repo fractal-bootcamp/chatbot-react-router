@@ -11,9 +11,9 @@ import {
 import { useRef, useState } from "react";
 import { redirect, type LoaderFunctionArgs } from "react-router";
 import { requireUser } from "~/auth.server";
-import { getChat } from "~/db/db";
-import type { Route } from "./+types/chat";
+import { getChat } from "~/db/db.server";
 import type { Chat } from "~/lib/common-types"
+import type { Route } from "./+types/chat-with-id";
 
 export async function loader({ request, params }: LoaderFunctionArgs) {
     const userId = await requireUser(request)
