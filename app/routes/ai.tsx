@@ -2,7 +2,7 @@ import { createOpenAI } from "@ai-sdk/openai";
 import type { Route } from "./+types/ai";
 import { streamText, convertToModelMessages, type UIMessage, createIdGenerator } from "ai";
 import { requireUser } from "~/auth.server";
-import { saveChat } from "~/db/db";
+import { saveChat } from "~/db/db.server";
 
 const openai = createOpenAI({
     // Note: this is in my .env, but of course, I didn't upload that to Github

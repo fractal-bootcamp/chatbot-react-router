@@ -1,4 +1,3 @@
-"server only"
 import type { UIMessage } from 'ai';
 import { and, eq } from 'drizzle-orm';
 import { drizzle } from 'drizzle-orm/postgres-js'
